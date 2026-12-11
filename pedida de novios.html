@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11/11 </title>
+
+<style>
+    body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #fff0f5, #f8dce8, #fce4ec);
+        overflow: hidden;
+        color: #805568;
+    }
+
+    .mensaje {
+        width: 80%;
+        max-width: 600px;
+        padding: 35px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.55);
+        border: 1px solid #f4c8d8;
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(190, 130, 155, 0.15);
+        z-index: 2;
+    }
+
+    h1 {
+        color: #c27d9b;
+        font-weight: 500;
+    }
+
+    p {
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    .corazon {
+        position: absolute;
+        bottom: -30px;
+        color: #e8a9c1;
+        font-size: 24px;
+        animation: flotar 8s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes flotar {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0;
+        }
+        20% { opacity: 0.7; }
+        100% {
+            transform: translateY(-110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="mensaje">
+    <h1>El dia más lindo </h1>
+
+    <p>
+        Para mi creo que es uno de nuestros dias más sinceros y más autenticos, por como fue la pedida, creeme que me hubiera
+        encantado pedirtelo de otra manera, pero no me podia esperar más tiempo, me encanta ser tu novio, poder hacerte enojar 
+        todos los dias, pero sobre todo me encanta poder compartir mi vida contigo y que tu compartas tu vida conmigo, eres
+        la niña más hermosa del mundo, como te lo he dicho varias veces, no puedo encontrar palabras para poder describir todo 
+        lo que me haces sentir, contigo todo es real, contigo no tengo que fingir nada y por eso te amo con todo mi corazón, te amo 
+        mucho fatitis hermosa. Te dare muchos beshitos mi chula. 
+    </p>
+</div>
+
+<script>
+    function crearCorazon() {
+        const corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "♥";
+
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.fontSize = (15 + Math.random() * 20) + "px";
+        corazon.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(() => {
+            corazon.remove();
+        }, 11000);
+    }
+
+    setInterval(crearCorazon, 600);
+</script>
+
+</body>
+</html>
